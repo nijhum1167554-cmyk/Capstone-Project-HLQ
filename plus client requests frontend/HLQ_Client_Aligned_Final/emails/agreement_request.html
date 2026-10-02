@@ -1,0 +1,15 @@
+{% extends "emails/base.html" %}
+{% import "emails/_macros.html" as ui %}
+{% block preheader %}Your application was approved — sign the licence agreement to receive your licence.{% endblock %}
+{% block badge %}{{ ui.badge("APPROVED — ACTION NEEDED", "#edf8f0", "#176b3a") }}{% endblock %}
+{% block heading %}Please review and sign the licence agreement{% endblock %}
+{% block content %}
+{% call ui.para() %}Dear <strong>{{ app.ApplicantName }}</strong>,{% endcall %}
+{% call ui.para() %}Good news — your licence application for <strong>{{ app.ProjectName }}</strong> on behalf of <strong>{{ app.OrganisationName }}</strong> has been approved.{% endcall %}
+{% call ui.para() %}To receive your licence, the authorised officer for your organisation needs to review and electronically sign the licence agreement. Your licence number and PDF licence are emailed to you as soon as it is signed.{% endcall %}
+{{ ui.summary([
+  ("Application reference", app.Reference),
+  ("Questionnaire(s)", app.QuestionnaireList),
+]) }}
+{{ ui.button(base_url ~ "/pages/licence-agreement.html?id=" ~ app.ApplicationID, "Review and sign the agreement") }}
+{% endblock %}

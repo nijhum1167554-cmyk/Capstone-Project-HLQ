@@ -1,0 +1,125 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Health Literacy Questionnaire Licensing System student prototype">
+<title>Licence application | HLQ Licensing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../assets/css/client-final.css"></head>
+<body class="page-application"><div id="site-header"></div><main id="main">
+<section class="page-hero"><div class="container"><div class="breadcrumb"><a href="../index.html">Home</a> / <a href="apply.html">Apply for licence</a> / Application</div><p class="eyebrow">Licence application</p><h1>Tell us about your project</h1><p class="intro">Complete the form from top to bottom. Known account details are pre-filled after login, and you can review everything before final submission.</p></div></section>
+<section class="section"><div class="container application-shell">
+<div class="application-head"><div><h2 class="section-title">Application details</h2><p class="section-intro" style="margin-bottom:0">Fields marked * are required. Your draft is saved locally in this prototype.</p></div><div id="save-state" class="save-state">Draft not yet saved</div></div>
+<div class="notice"><strong>Account pre-fill:</strong> Applicant details such as your email, name and organisation are taken from your signed-in account where available. Please review them before continuing.</div>
+<div class="application-content">
+<aside class="application-section-nav" aria-label="Application sections">
+  <div class="section-nav-head"><strong>Application progress</strong><span id="section-progress">0 of 10 complete</span></div>
+  <nav>
+    <a href="#section-applicant" data-nav-section="applicant"><span class="section-state">1</span><span>Applicant & organisation</span></a>
+    <a href="#section-research" data-nav-section="research"><span class="section-state">2</span><span>Research contact</span></a>
+    <a href="#section-questionnaire" data-nav-section="questionnaire" class="questionnaire-nav"><span class="section-state">3</span><span>Questionnaire selection</span></a>
+    <a href="#section-project" data-nav-section="project"><span class="section-state">4</span><span>Project details</span></a>
+    <a href="#section-study" data-nav-section="study"><span class="section-state">5</span><span>Study design & setting</span></a>
+    <a href="#section-target" data-nav-section="target"><span class="section-state">6</span><span>Target group & dates</span></a>
+    <a href="#section-participants" data-nav-section="participants"><span class="section-state">7</span><span>Participants & scales</span></a>
+    <a href="#section-language" data-nav-section="language"><span class="section-state">8</span><span>Language</span></a>
+    <a href="#section-officer" data-nav-section="officer"><span class="section-state">9</span><span>Authorised officer</span></a>
+    <a href="#section-additional" data-nav-section="additional"><span class="section-state">10</span><span>Additional people</span></a>
+  </nav>
+</aside>
+<div class="application-form-column">
+<form id="licence-application-form" novalidate>
+<section class="form-section" id="section-applicant" data-section="applicant" data-section-label="Applicant & organisation"><h2>1. Applicant and organisation</h2><p>Confirm who is submitting the request and the organisation that will hold the licence.</p><div class="form-grid">
+<div class="field"><label class="required" for="applicantName">Applicant name</label><input id="applicantName" name="applicantName" required></div>
+<div class="field"><label class="required" for="applicantEmail">Applicant/user email</label><input id="applicantEmail" name="applicantEmail" type="email" required><span class="help">Pre-filled from the logged-in account where available.</span></div>
+<div class="field full"><label class="required" for="orgName">Organisation applying for the licence</label><input id="orgName" name="organisation" required></div>
+<div class="field"><label for="orgDepartment">Department / Centre</label><input id="orgDepartment" name="department"></div>
+<div class="field"><label for="abn">ABN (Australian organisations only)</label><input id="abn" name="abn"></div>
+<div class="field full"><label class="required" for="orgAddress">Organisation address</label><input id="orgAddress" name="address" required></div>
+<div class="field"><label class="required" for="orgCountry">Country</label><input id="orgCountry" name="countryOfOrganisation" required></div>
+<div class="field"><label for="postcode">Postcode</label><input id="postcode" name="postcode"></div>
+<div class="field full"><label for="website">Website</label><input id="website" name="website" type="url"></div>
+</div></section>
+
+<section class="form-section" id="section-research" data-section="research" data-section-label="Research contact"><h2>2. Research contact / chief investigator</h2><p>Provide the main research contact, chief investigator or supervisor information.</p><div class="form-grid">
+<div class="field"><label class="required" for="ciName">Full name</label><input id="ciName" name="chiefInvestigator" required></div>
+<div class="field"><label class="required" for="ciPosition">Position</label><input id="ciPosition" name="chiefInvestigatorPosition" required></div>
+<div class="field"><label for="ciDept">Department / Centre</label><input id="ciDept" name="chiefInvestigatorDepartment"></div>
+<div class="field"><label class="required" for="ciInstitution">Institution</label><input id="ciInstitution" name="chiefInvestigatorInstitution" required></div>
+<div class="field"><label class="required" for="ciEmail">Official institutional email</label><input id="ciEmail" name="chiefInvestigatorEmail" type="email" data-institutional-email required></div>
+<div class="field"><label class="required" for="ciCountry">Country</label><input id="ciCountry" name="chiefInvestigatorCountry" required></div>
+</div></section>
+
+<section class="form-section questionnaire-focus" id="section-questionnaire" data-section="questionnaire" data-section-label="Questionnaire selection"><div class="questionnaire-callout"><span class="questionnaire-badge">Important selection</span><h2>3. Which questionnaire(s) are you using?</h2><p class="questionnaire-prompt">Choose the questionnaire resource for this application before continuing.</p></div><p class="questionnaire-note">Official external questionnaire links are pending client confirmation, so this prototype links to the information catalogue rather than inventing access URLs.</p>
+<div class="choice-grid">
+<label class="choice"><input type="checkbox" name="questionnaires" value="HLQ"><span><strong>HLQ</strong><br><a class="inline-link" href="questionnaires.html#hlq" target="_blank">Open HLQ information ↗</a></span></label>
+<label class="choice"><input type="checkbox" name="questionnaires" value="eHLQ"><span><strong>eHLQ</strong><br><a class="inline-link" href="questionnaires.html#ehlq" target="_blank">Open eHLQ information ↗</a></span></label>
+</div></section>
+
+<section class="form-section" id="section-project" data-section="project" data-section-label="Project details"><h2>4. Project details</h2><p>Describe the project and how the questionnaire will be used.</p><div class="form-grid">
+<div class="field full"><label class="required" for="projectName">Project name</label><input id="projectName" name="projectName" required></div>
+<div class="field full"><label class="required" for="projectOutline">How will the questionnaire be used?</label><textarea id="projectOutline" name="projectOutline" required></textarea></div>
+</div></section>
+
+<section class="form-section" id="section-study" data-section="study" data-section-label="Study design & setting"><h2>5. Study design and setting</h2><p>Select all options that apply.</p>
+<div class="choice-grid">
+<label class="choice"><input type="checkbox" name="typeOfStudy" value="Ophelia process implementation"><span>Ophelia process implementation</span></label>
+<label class="choice"><input type="checkbox" name="typeOfStudy" value="Population-based survey"><span>Population-based survey</span></label>
+<label class="choice"><input type="checkbox" name="typeOfStudy" value="Longitudinal survey"><span>Longitudinal survey</span></label>
+<label class="choice"><input type="checkbox" name="typeOfStudy" value="Intervention research"><span>Intervention research</span></label>
+<label class="choice"><input type="checkbox" name="typeOfStudy" value="Psychometric validity testing"><span>Psychometric validity testing</span></label>
+<label class="choice"><input type="checkbox" name="typeOfStudy" value="Quality improvement"><span>Quality improvement</span></label>
+</div>
+<div class="form-grid" style="margin-top:20px"><div class="field full"><label for="studyOther">Other study type</label><input id="studyOther" name="typeOfStudyOther"></div></div>
+<h3 style="margin-top:28px">Setting(s)</h3><div class="choice-grid">
+<label class="choice"><input type="checkbox" name="setting" value="Community"><span>Community</span></label><label class="choice"><input type="checkbox" name="setting" value="Education"><span>Education</span></label><label class="choice"><input type="checkbox" name="setting" value="Hospital"><span>Hospital</span></label><label class="choice"><input type="checkbox" name="setting" value="Primary Care"><span>Primary care</span></label>
+</div></section>
+
+<section class="form-section" id="section-target" data-section="target" data-section-label="Target group & dates"><h2>6. Target group, country and project dates</h2><div class="form-grid">
+<div class="field"><label for="healthCondition">Health condition</label><input id="healthCondition" name="healthCondition"></div>
+<div class="field"><label for="demographic">Demographic group</label><input id="demographic" name="demographic"></div>
+<div class="field"><label for="geographic">Geographical location</label><input id="geographic" name="geographicalLocation"></div>
+<div class="field"><label class="required" for="studyCountries">Country(s) where administered</label><input id="studyCountries" name="countryOfStudy" required></div>
+<div class="field"><label class="required" for="startDate">Start date</label><input id="startDate" name="startDate" type="date" required></div>
+<div class="field"><label class="required" for="endDate">End date</label><input id="endDate" name="endDate" type="date" required></div>
+</div></section>
+
+<section class="form-section" id="section-participants" data-section="participants" data-section-label="Participants & scales"><h2>7. Participants and HLQ scales</h2><div class="form-grid">
+<div class="field"><label for="tp1">Participants at time point 1</label><input id="tp1" name="timePoint1" type="number" min="0"></div>
+<div class="field"><label for="tp2">Participants at time point 2</label><input id="tp2" name="timePoint2" type="number" min="0"></div>
+<div class="field"><label for="tp3">Participants at time point 3</label><input id="tp3" name="timePoint3" type="number" min="0"></div>
+<div class="field"><label for="totalAdmin">Total questionnaire administrations</label><input id="totalAdmin" name="totalAdministrations" type="number" min="0"></div>
+</div>
+<div class="choice-grid" style="margin-top:20px">
+<label class="choice"><input type="radio" name="scaleMode" value="All nine scales" checked><span>All nine HLQ scales</span></label>
+<label class="choice"><input type="radio" name="scaleMode" value="Individual scales"><span>Select individual HLQ scales</span></label>
+</div></section>
+
+<section class="form-section" id="section-language" data-section="language" data-section-label="Language"><h2>8. Language</h2><p>English is the current standard prototype pathway. The client advised that some non-English selections may require a separate process and should not be automatically issued until that workflow is clarified.</p>
+<div class="choice-grid">
+<label class="choice"><input type="checkbox" name="language" value="English"><span>English</span></label>
+<label class="choice"><input type="checkbox" name="language" value="Other language"><span>Another language / adaptation</span></label>
+</div>
+<div class="form-grid" style="margin-top:18px"><div class="field full"><label for="additionalLanguage">If another language is required, specify it</label><input id="additionalLanguage" name="additionalLanguage" placeholder="Language or adaptation"></div></div>
+<div id="language-alert" class="notice warn language-alert"><strong>Separate language pathway:</strong> This application may require manual review. The client has advised that some non-English requests cannot follow the normal automatic licence-issuing process. The final workflow is still to be confirmed.</div></section>
+
+  <section class="form-section" id="section-additional" data-section="additional" data-section-label="Additional people"><h2>9. Additional investigator / student information</h2><p>Complete these fields where relevant to the project.</p><div class="form-grid">
+<div class="field"><label for="otherInvestigatorName">Other investigator name</label><input id="otherInvestigatorName" name="otherInvestigatorName"></div>
+<div class="field"><label for="otherInvestigatorEmail">Official email</label><input id="otherInvestigatorEmail" name="otherInvestigatorEmail" type="email"></div>
+<div class="field"><label for="studentName">Student name</label><input id="studentName" name="studentName"></div>
+<div class="field"><label for="studentEmail">Student official email</label><input id="studentEmail" name="studentEmail" type="email"></div>
+</div></section>
+<section class="form-section" id="section-officer" data-section="officer" data-section-label="Authorised officer"><h2>10. Authorised officer</h2><p>This section appears later in the application as requested. The authorised officer is the person confirmed by the client to review/accept the licence agreement on behalf of the organisation.</p><div class="form-grid">
+<div class="field"><label class="required" for="officerName">Full name</label><input id="officerName" name="authorisedOfficerName" required></div>
+<div class="field"><label class="required" for="officerRole">Position / role</label><input id="officerRole" name="authorisedOfficerRole" required></div>
+<div class="field"><label for="officerDept">Department / Centre</label><input id="officerDept" name="authorisedOfficerDepartment"></div>
+<div class="field"><label class="required" for="officerInstitution">Institution</label><input id="officerInstitution" name="authorisedOfficerInstitution" required></div>
+<div class="field"><label class="required" for="officerCountry">Country</label><input id="officerCountry" name="authorisedOfficerCountry" required></div>
+<div class="field"><label class="required" for="officerEmail">Official authorised-officer email</label><input id="officerEmail" name="authorisedOfficerEmail" type="email" data-institutional-email required><span class="help">The connected workflow will send the completed application to this address for review.</span></div>
+<div class="field"><label for="officerPhone">Phone number</label><input id="officerPhone" name="authorisedOfficerPhone" type="tel"></div>
+</div></section>
+
+
+<div class="declaration"><label class="choice" style="border:0;padding:0;background:transparent"><input type="checkbox" id="accuracyDeclaration" name="accuracyDeclaration" value="confirmed" required><span><strong>I confirm that the information I have entered is accurate and correct.</strong><br><span class="help">You will have another opportunity to review the application before final submission.</span></span></label></div>
+<div class="form-actions"><a class="btn btn-quiet" href="dashboard.html">Save & exit</a><button class="btn btn-primary" type="submit">Review and continue →</button></div>
+</form>
+</div>
+</div></div></section></main><div id="site-footer"></div>
+<script src="../assets/js/components.js"></script><script src="../assets/js/main.js"></script><script src="../assets/js/api.js"></script><script src="../assets/js/validation.js"></script></body></html>

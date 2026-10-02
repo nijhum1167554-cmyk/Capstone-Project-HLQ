@@ -1,0 +1,2752 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  >
+
+  <meta
+    name="description"
+    content="HLQ Licensing System Admin Dashboard"
+  >
+
+  <title>Admin Dashboard | HLQ Licensing</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <link rel="stylesheet" href="../assets/css/ux-refined.css">
+</head>
+
+
+<body class="page-admin">
+
+  <div id="site-header"></div>
+
+
+  <main id="main">
+
+    <!-- =====================================================
+         PAGE HERO
+    ====================================================== -->
+
+    <section class="page-hero refined-page-hero">
+
+      <div class="container">
+
+        <div class="breadcrumb">
+
+          <a href="../index.html">
+            Home
+          </a>
+
+          <span>/</span>
+
+          Administration
+
+        </div>
+
+
+        <div class="page-title-row">
+
+          <div>
+
+            <p class="page-eyebrow">
+              HLQ LICENSING
+            </p>
+
+            <h1>
+              Licence administration
+            </h1>
+
+            <p class="page-intro">
+              Search, review and manage licence applications.
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         DASHBOARD
+    ====================================================== -->
+
+    <div class="dashboard refined-dashboard">
+
+
+      <!-- ===================================================
+           ADMIN NAVIGATION
+      ==================================================== -->
+
+      <nav class="side-nav workspace-nav">
+
+        <h2>
+          Admin
+        </h2>
+
+        <a
+          class="active"
+          href="admin-dashboard.html"
+        >
+          Overview
+        </a>
+
+        <a href="#applications">
+          Applications
+        </a>
+
+        <a href="#">
+          Licences
+        </a>
+
+        <a href="#">
+          Questionnaires
+        </a>
+
+        <a href="#">
+          Users
+        </a>
+
+      </nav>
+
+
+
+      <!-- ===================================================
+           DASHBOARD MAIN
+      ==================================================== -->
+
+      <section class="dashboard-main">
+
+
+        <!-- =================================================
+             DATA SOURCE MESSAGE
+        ================================================== -->
+
+        <div
+          id="adminDataSource"
+          class="notice"
+          style="display:none"
+        ></div>
+
+
+
+        <!-- =================================================
+             METRICS
+        ================================================== -->
+
+        <div class="metric-grid">
+
+          <article class="metric">
+
+            <strong id="metricOpen">
+              0
+            </strong>
+
+            <span>
+              Open applications
+            </span>
+
+          </article>
+
+
+          <article class="metric">
+
+            <strong id="metricReview">
+              0
+            </strong>
+
+            <span>
+              Under review
+            </span>
+
+          </article>
+
+
+          <article class="metric">
+
+            <strong id="metricIssued">
+              0
+            </strong>
+
+            <span>
+              Issued licences
+            </span>
+
+          </article>
+
+
+          <article class="metric">
+
+            <strong id="metricFollowup">
+              0
+            </strong>
+
+            <span>
+              Need follow-up
+            </span>
+
+          </article>
+
+        </div>
+
+
+
+        <!-- =================================================
+             APPLICATIONS
+        ================================================== -->
+
+        <section id="applications">
+
+
+          <div class="section-heading">
+
+            <div>
+
+              <h2>
+                Licence applications
+              </h2>
+
+              <p>
+                Review applications, approve completed
+                applications or contact applicants when
+                changes are required.
+              </p>
+
+            </div>
+
+          </div>
+
+
+
+          <!-- =================================================
+               SEARCH
+          ================================================== -->
+
+          <div class="search-bar">
+
+            <input
+              id="adminSearch"
+              type="search"
+              placeholder="Search licence, organisation, applicant, investigator, project..."
+            >
+
+
+            <select id="statusFilter">
+
+              <option value="">
+                All statuses
+              </option>
+
+              <option value="Draft">
+                Draft
+              </option>
+
+              <option value="Pending">
+                Pending
+              </option>
+
+              <option value="Under review">
+                Under review
+              </option>
+
+              <option value="Approved">
+                Approved
+              </option>
+
+              <option value="Issued">
+                Issued
+              </option>
+
+            </select>
+
+
+            <button
+              class="btn btn-dark"
+              id="searchBtn"
+              type="button"
+            >
+              Search
+            </button>
+
+
+            <button
+              class="btn btn-ghost"
+              id="clearSearchBtn"
+              type="button"
+            >
+              Clear
+            </button>
+
+          </div>
+
+
+
+          <!-- =================================================
+               EXCEL EXPORT
+          ================================================== -->
+
+          <div
+            class="form-card"
+            style="margin-top:25px"
+          >
+
+            <div class="section-heading">
+
+              <div>
+
+                <h2>
+                  Export applications
+                </h2>
+
+                <p>
+                  Select a date range to download all matching
+                  application details in one Excel file.
+                </p>
+
+              </div>
+
+            </div>
+
+
+            <div
+              style="
+                display:flex;
+                gap:16px;
+                flex-wrap:wrap;
+                align-items:flex-end;
+              "
+            >
+
+
+              <div class="field">
+
+                <label for="exportFrom">
+                  From
+                </label>
+
+                <input
+                  id="exportFrom"
+                  type="date"
+                >
+
+              </div>
+
+
+              <div class="field">
+
+                <label for="exportTo">
+                  To
+                </label>
+
+                <input
+                  id="exportTo"
+                  type="date"
+                >
+
+              </div>
+
+
+              <button
+                class="btn btn-primary"
+                id="exportExcelBtn"
+                type="button"
+              >
+                Export Excel
+              </button>
+
+            </div>
+
+
+            <p
+              class="help"
+              style="margin-top:12px"
+            >
+              Leave both dates empty to export all applications.
+            </p>
+
+          </div>
+
+
+
+          <!-- =================================================
+               APPLICATION TABLE
+          ================================================== -->
+
+          <div
+            class="table-wrap"
+            style="margin-top:25px"
+          >
+
+            <table id="adminTable">
+
+              <thead>
+
+                <tr>
+
+                  <th>
+                    Application
+                  </th>
+
+                  <th>
+                    Licence Number
+                  </th>
+
+                  <th>
+                    Organisation
+                  </th>
+
+                  <th>
+                    Applicant / Authorised Officer
+                  </th>
+
+                  <th>
+                    Chief Investigator
+                  </th>
+
+                  <th>
+                    Project Name
+                  </th>
+
+                  <th>
+                    Type of Study
+                  </th>
+
+                  <th>
+                    Country
+                  </th>
+
+                  <th>
+                    Language
+                  </th>
+
+                  <th>
+                    Submitted
+                  </th>
+
+                  <th>
+                    Status
+                  </th>
+
+                  <th>
+                    Actions
+                  </th>
+
+                </tr>
+
+              </thead>
+
+
+              <tbody id="adminRows">
+
+              </tbody>
+
+            </table>
+
+          </div>
+
+        </section>
+
+      </section>
+
+    </div>
+
+  </main>
+
+
+
+  <!-- =====================================================
+       SEND EMAIL MODAL
+  ====================================================== -->
+
+  <div
+    id="emailOverlay"
+    style="
+      display:none;
+      position:fixed;
+      inset:0;
+      z-index:3000;
+      background:rgba(17,20,24,.60);
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+    "
+  >
+
+    <div
+      class="form-card"
+      style="
+        width:100%;
+        max-width:700px;
+        max-height:90vh;
+        overflow:auto;
+      "
+    >
+
+
+      <div class="section-heading">
+
+        <div>
+
+          <h2>
+            Send email to applicant
+          </h2>
+
+          <p>
+            Explain what changes are required before the
+            application can be approved.
+          </p>
+
+        </div>
+
+      </div>
+
+
+
+      <div class="field full">
+
+        <label for="emailTo">
+          To
+        </label>
+
+        <input
+          id="emailTo"
+          type="email"
+          readonly
+        >
+
+      </div>
+
+
+
+      <div
+        class="field full"
+        style="margin-top:15px"
+      >
+
+        <label for="emailSubject">
+          Subject
+        </label>
+
+        <input
+          id="emailSubject"
+          type="text"
+        >
+
+      </div>
+
+
+
+      <div
+        class="field full"
+        style="margin-top:15px"
+      >
+
+        <label for="emailMessage">
+          Changes required
+        </label>
+
+        <textarea
+          id="emailMessage"
+          rows="13"
+        ></textarea>
+
+      </div>
+
+
+
+      <div class="form-actions">
+
+        <button
+          class="btn btn-ghost"
+          id="emailCancelBtn"
+          type="button"
+        >
+          Cancel
+        </button>
+
+
+        <button
+          class="btn btn-primary"
+          id="sendEmailBtn"
+          type="button"
+        >
+          Send Email
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+  <div id="site-footer"></div>
+
+
+
+  <!-- =====================================================
+       PROJECT JAVASCRIPT
+  ====================================================== -->
+
+  <script src="../assets/js/components.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/data.js"></script>
+  <script src="../assets/js/api.js"></script>
+  <script src="../assets/js/validation.js"></script>
+
+
+
+  <script>
+
+    /* =====================================================
+       STATUS CLASSES
+    ====================================================== */
+
+    const STATUS_CLASS = {
+
+      Issued: 'approved',
+
+      Approved: 'approved',
+
+      Pending: 'pending',
+
+      'Under review': 'review',
+
+      Draft: 'draft'
+
+    };
+
+
+    let usingLiveData = false;
+
+    let liveRows = [];
+
+    let visibleRows = [];
+
+    let currentEmailApplication = null;
+
+
+
+    /* =====================================================
+       HTML ESCAPE
+    ====================================================== */
+
+    function escapeHtml(value) {
+
+      return String(value ?? '')
+
+        .replaceAll('&', '&amp;')
+
+        .replaceAll('<', '&lt;')
+
+        .replaceAll('>', '&gt;')
+
+        .replaceAll('"', '&quot;')
+
+        .replaceAll("'", '&#039;');
+
+    }
+
+
+
+    /* =====================================================
+       NORMALISE LIVE DATABASE APPLICATION
+    ====================================================== */
+
+    function normaliseLiveRow(a) {
+
+      return {
+
+        id:
+          a.ApplicationID || '',
+
+
+        licenceNumber:
+          a.LicenceNumber || '',
+
+
+        organisation:
+          a.OrganisationName || '',
+
+
+        officerName:
+          a.AuthorisedOfficerName ||
+          a.ApplicantName ||
+          '',
+
+
+        applicantEmail:
+          a.ApplicantEmail ||
+          a.Email ||
+          a.AuthorisedOfficerEmail ||
+          '',
+
+
+        chiefInvestigator:
+          a.ChiefInvestigatorName || '',
+
+
+        projectName:
+          a.ProjectName || '',
+
+
+        typeOfStudy:
+          a.TypeOfStudy || '',
+
+
+        countryOfStudy:
+          a.CountryOfStudy || '',
+
+
+        language:
+          a.Languages || '',
+
+
+        agreementStatus:
+          a.AgreementStatus || '—',
+
+
+        status:
+          a.IsDraft
+            ? 'Draft'
+            : (
+                a.ApplicationStatus ||
+                'Pending'
+              ),
+
+
+        licenceStatus:
+          a.LicenceStatus || '',
+
+
+        submittedAt:
+          a.SubmittedAt ||
+          a.CreatedAt ||
+          '',
+
+
+        updatedAt:
+          a.UpdatedAt || '',
+
+
+        raw:
+          a,
+
+
+        isLive:
+          true
+
+      };
+
+    }
+
+
+
+    /* =====================================================
+       NORMALISE LOCAL SAMPLE APPLICATION
+    ====================================================== */
+
+    function normaliseLocalRow(r) {
+
+      return {
+
+        id:
+          r.id || '',
+
+
+        licenceNumber:
+          r.licenceNumber || '',
+
+
+        organisation:
+          r.organisation || '',
+
+
+        officerName:
+          r.applicantAuthorisedOfficer?.name ||
+          r.applicantName ||
+          '',
+
+
+        applicantEmail:
+          r.applicantAuthorisedOfficer?.email ||
+          r.applicantEmail ||
+          r.email ||
+          '',
+
+
+        chiefInvestigator:
+          r.chiefInvestigator || '',
+
+
+        projectName:
+          r.projectName || '',
+
+
+        typeOfStudy:
+          r.typeOfStudy || '',
+
+
+        countryOfStudy:
+          r.countryOfStudy || '',
+
+
+        language:
+          r.language || '',
+
+
+        agreementStatus:
+          r.agreementStatus || '—',
+
+
+        status:
+          r.status || 'Pending',
+
+
+        licenceStatus:
+          r.status || '',
+
+
+        submittedAt:
+          r.submittedAt ||
+          r.createdAt ||
+          r.date ||
+          '',
+
+
+        updatedAt:
+          r.updatedAt || '',
+
+
+        raw:
+          r,
+
+
+        isLive:
+          false
+
+      };
+
+    }
+
+
+
+    /* =====================================================
+       LOAD APPLICATIONS
+    ====================================================== */
+
+    async function loadRows() {
+
+      const source =
+        document.querySelector(
+          '#adminDataSource'
+        );
+
+
+      if (HLQ_API.isLoggedIn()) {
+
+        try {
+
+          const result =
+            await HLQ_API.getAdminApplications();
+
+
+          if (result.live) {
+
+            usingLiveData = true;
+
+
+            liveRows =
+              (
+                result.data.applications || []
+              ).map(normaliseLiveRow);
+
+
+            visibleRows =
+              [...liveRows];
+
+
+            source.style.display =
+              'block';
+
+
+            source.className =
+              'notice success';
+
+
+            source.textContent =
+              'Showing live application data from the database.';
+
+
+            updateMetrics();
+
+
+            return;
+
+          }
+
+        } catch (error) {
+
+          console.error(
+            'Could not load live applications:',
+            error
+          );
+
+        }
+
+      }
+
+
+
+      /* ===================================================
+         FALLBACK SAMPLE DATA
+      ==================================================== */
+
+      usingLiveData = false;
+
+
+      liveRows =
+        HLQ_DATA
+          .list()
+          .map(normaliseLocalRow);
+
+
+      visibleRows =
+        [...liveRows];
+
+
+      source.style.display =
+        'block';
+
+
+      source.className =
+        'notice warn';
+
+
+      source.textContent =
+        HLQ_API.isLoggedIn()
+
+          ? 'Backend unavailable — showing local sample records.'
+
+          : 'Log in as an Admin to load live records. Showing local sample records.';
+
+
+      updateMetrics();
+
+    }
+
+
+
+    /* =====================================================
+       DASHBOARD METRICS
+    ====================================================== */
+
+    function updateMetrics() {
+
+      const open =
+        liveRows.filter(
+          r =>
+            r.status !== 'Approved' &&
+            r.status !== 'Issued'
+        ).length;
+
+
+      const review =
+        liveRows.filter(
+          r =>
+            r.status === 'Pending' ||
+            r.status === 'Under review'
+        ).length;
+
+
+      const issued =
+        liveRows.filter(
+          r =>
+            r.status === 'Issued' ||
+            r.licenceStatus === 'Issued' ||
+            Boolean(r.licenceNumber)
+        ).length;
+
+
+      const followup =
+        liveRows.filter(
+          r =>
+            r.status === 'Pending' ||
+            r.status === 'Under review'
+        ).length;
+
+
+
+      document.querySelector(
+        '#metricOpen'
+      ).textContent = open;
+
+
+      document.querySelector(
+        '#metricReview'
+      ).textContent = review;
+
+
+      document.querySelector(
+        '#metricIssued'
+      ).textContent = issued;
+
+
+      document.querySelector(
+        '#metricFollowup'
+      ).textContent = followup;
+
+    }
+
+
+
+    /* =====================================================
+       FORMAT DATE
+    ====================================================== */
+
+    function formatDate(value) {
+
+      if (!value) {
+
+        return '—';
+
+      }
+
+
+      const date =
+        new Date(value);
+
+
+      if (
+        Number.isNaN(
+          date.getTime()
+        )
+      ) {
+
+        return value;
+
+      }
+
+
+      return date.toLocaleDateString();
+
+    }
+
+
+
+    /* =====================================================
+       RENDER TABLE
+    ====================================================== */
+
+    function renderRows(
+      rows = visibleRows
+    ) {
+
+      const body =
+        document.querySelector(
+          '#adminRows'
+        );
+
+
+      if (!rows.length) {
+
+        body.innerHTML = `
+
+          <tr>
+
+            <td
+              colspan="12"
+              class="help"
+            >
+              No applications found.
+            </td>
+
+          </tr>
+
+        `;
+
+        return;
+
+      }
+
+
+
+      body.innerHTML =
+        rows.map(r => {
+
+
+          const statusClass =
+            STATUS_CLASS[r.status] ||
+            'draft';
+
+
+
+          /* =================================================
+             ACTION BUTTONS
+
+             Pending / Under review:
+             1. Approve
+             2. Send Email
+          ================================================= */
+
+          let actions = '';
+
+
+          if (
+            r.status === 'Pending' ||
+            r.status === 'Under review'
+          ) {
+
+            actions = `
+
+              <button
+                class="small-btn"
+                type="button"
+                data-approve="${escapeHtml(r.id)}"
+              >
+                Approve
+              </button>
+
+
+              <button
+                class="small-btn"
+                type="button"
+                data-email="${escapeHtml(r.id)}"
+              >
+                Send Email
+              </button>
+
+            `;
+
+          }
+
+
+          else if (
+            r.status === 'Approved' ||
+            r.status === 'Issued'
+          ) {
+
+            actions = `
+
+              <span class="help">
+                Completed
+              </span>
+
+            `;
+
+          }
+
+
+          else if (
+            r.status === 'Draft'
+          ) {
+
+            actions = `
+
+              <span class="help">
+                Waiting for submission
+              </span>
+
+            `;
+
+          }
+
+
+          else {
+
+            actions = `
+
+              <button
+                class="small-btn"
+                type="button"
+                data-approve="${escapeHtml(r.id)}"
+              >
+                Approve
+              </button>
+
+
+              <button
+                class="small-btn"
+                type="button"
+                data-email="${escapeHtml(r.id)}"
+              >
+                Send Email
+              </button>
+
+            `;
+
+          }
+
+
+
+          return `
+
+            <tr
+              data-row="${escapeHtml(r.id)}"
+            >
+
+
+              <td>
+                ${escapeHtml(r.id)}
+              </td>
+
+
+              <td>
+
+                ${
+                  r.licenceNumber
+
+                    ? escapeHtml(
+                        r.licenceNumber
+                      )
+
+                    : '&mdash;'
+                }
+
+              </td>
+
+
+              <td>
+                ${escapeHtml(
+                  r.organisation
+                )}
+              </td>
+
+
+              <td>
+
+                ${escapeHtml(
+                  r.officerName
+                )}
+
+                ${
+                  r.applicantEmail
+
+                    ? `
+
+                      <div class="help">
+                        ${escapeHtml(
+                          r.applicantEmail
+                        )}
+                      </div>
+
+                    `
+
+                    : ''
+                }
+
+              </td>
+
+
+              <td>
+                ${escapeHtml(
+                  r.chiefInvestigator
+                )}
+              </td>
+
+
+              <td>
+                ${escapeHtml(
+                  r.projectName
+                )}
+              </td>
+
+
+              <td>
+                ${escapeHtml(
+                  r.typeOfStudy
+                )}
+              </td>
+
+
+              <td>
+                ${escapeHtml(
+                  r.countryOfStudy
+                )}
+              </td>
+
+
+              <td>
+                ${escapeHtml(
+                  r.language
+                )}
+              </td>
+
+
+              <td>
+                ${escapeHtml(
+                  formatDate(
+                    r.submittedAt
+                  )
+                )}
+              </td>
+
+
+              <td>
+
+                <span
+                  class="status ${statusClass}"
+                >
+
+                  ${escapeHtml(
+                    r.status
+                  )}
+
+                </span>
+
+              </td>
+
+
+              <td>
+
+                <div
+                  style="
+                    display:flex;
+                    gap:8px;
+                    flex-wrap:wrap;
+                  "
+                >
+
+                  ${actions}
+
+                </div>
+
+              </td>
+
+            </tr>
+
+          `;
+
+        }).join('');
+
+
+
+      /* ===================================================
+         APPROVE BUTTON
+      ==================================================== */
+
+      document
+        .querySelectorAll(
+          '[data-approve]'
+        )
+        .forEach(btn => {
+
+          btn.addEventListener(
+            'click',
+            async () => {
+
+              await approveApplication(
+                btn.dataset.approve,
+                btn
+              );
+
+            }
+          );
+
+        });
+
+
+
+      /* ===================================================
+         SEND EMAIL BUTTON
+      ==================================================== */
+
+      document
+        .querySelectorAll(
+          '[data-email]'
+        )
+        .forEach(btn => {
+
+          btn.addEventListener(
+            'click',
+            () => {
+
+              openEmailModal(
+                btn.dataset.email
+              );
+
+            }
+          );
+
+        });
+
+    }
+
+
+
+    /* =====================================================
+       APPROVE APPLICATION
+    ====================================================== */
+
+    async function approveApplication(
+      id,
+      button
+    ) {
+
+      const application =
+        liveRows.find(
+          r =>
+            String(r.id) ===
+            String(id)
+        );
+
+
+      if (!application) {
+
+        return;
+
+      }
+
+
+
+      const confirmed =
+        confirm(
+          `Approve "${application.projectName}"?\n\n` +
+          `The licence will be issued and the applicant should automatically receive an approval email.`
+        );
+
+
+      if (!confirmed) {
+
+        return;
+
+      }
+
+
+
+      const originalText =
+        button.textContent;
+
+
+      button.disabled =
+        true;
+
+
+      button.textContent =
+        'Approving...';
+
+
+
+      /* ===================================================
+         LIVE BACKEND
+      ==================================================== */
+
+      if (usingLiveData) {
+
+        try {
+
+          /*
+           * STEP 1:
+           * Approve application.
+           *
+           * The backend should also trigger the
+           * automatic approval email.
+           */
+
+          const approveResult =
+            await HLQ_API.approveApplication(
+              id
+            );
+
+
+          if (!approveResult.live) {
+
+            showToast(
+              'Could not approve the application.'
+            );
+
+
+            button.disabled =
+              false;
+
+
+            button.textContent =
+              originalText;
+
+
+            return;
+
+          }
+
+
+
+          /*
+           * STEP 2:
+           * Issue licence.
+           */
+
+          const licenceResult =
+            await HLQ_API.issueLicence(
+              id
+            );
+
+
+          if (licenceResult.live) {
+
+            showToast(
+              'Application approved. Licence issued and approval email sent to the applicant.'
+            );
+
+          }
+
+          else {
+
+            showToast(
+              'Application approved, but the licence could not be issued.'
+            );
+
+          }
+
+
+
+          await loadRows();
+
+
+          applyFilters();
+
+
+          return;
+
+        }
+
+        catch (error) {
+
+          console.error(
+            error
+          );
+
+
+          showToast(
+            'Something went wrong while approving the application.'
+          );
+
+
+          button.disabled =
+            false;
+
+
+          button.textContent =
+            originalText;
+
+
+          return;
+
+        }
+
+      }
+
+
+
+      /* ===================================================
+         LOCAL DEMO DATA
+      ==================================================== */
+
+      try {
+
+        await HLQ_API.approveApplication(
+          id
+        );
+
+
+        const record =
+          HLQ_DATA.approve(
+            id
+          );
+
+
+        showToast(
+          `Application approved. ${
+            record?.licenceNumber
+              ? 'Licence ' +
+                record.licenceNumber +
+                ' generated.'
+              : ''
+          } Demo mode does not send a real email.`
+        );
+
+
+        await loadRows();
+
+
+        applyFilters();
+
+      }
+
+      catch (error) {
+
+        console.error(
+          error
+        );
+
+
+        showToast(
+          'Could not approve the application.'
+        );
+
+
+        button.disabled =
+          false;
+
+
+        button.textContent =
+          originalText;
+
+      }
+
+    }
+
+
+
+    /* =====================================================
+       EMAIL MODAL
+    ====================================================== */
+
+    const emailOverlay =
+      document.querySelector(
+        '#emailOverlay'
+      );
+
+
+    const emailTo =
+      document.querySelector(
+        '#emailTo'
+      );
+
+
+    const emailSubject =
+      document.querySelector(
+        '#emailSubject'
+      );
+
+
+    const emailMessage =
+      document.querySelector(
+        '#emailMessage'
+      );
+
+
+
+    function openEmailModal(id) {
+
+      const application =
+        liveRows.find(
+          r =>
+            String(r.id) ===
+            String(id)
+        );
+
+
+      if (!application) {
+
+        return;
+
+      }
+
+
+
+      currentEmailApplication =
+        application;
+
+
+
+      emailTo.value =
+        application.applicantEmail ||
+        '';
+
+
+
+      emailSubject.value =
+        `Changes required for HLQ application ${application.id}`;
+
+
+
+      emailMessage.value =
+`Hello ${application.officerName || 'Applicant'},
+
+We have reviewed your HLQ licence application for:
+
+${application.projectName || 'your project'}
+
+Before we can approve your application, some changes are required.
+
+Changes required:
+
+[Enter the required changes here]
+
+Please log in to your HLQ Licensing account and open your application.
+
+Click "Edit", make the requested changes and resubmit your application for review.
+
+Once the changes have been submitted, the application will be reviewed again.
+
+Kind regards,
+HLQ Licensing Team`;
+
+
+
+      emailOverlay.style.display =
+        'flex';
+
+    }
+
+
+
+    /* =====================================================
+       CLOSE EMAIL
+    ====================================================== */
+
+    function closeEmailModal() {
+
+      emailOverlay.style.display =
+        'none';
+
+
+      currentEmailApplication =
+        null;
+
+    }
+
+
+
+    document
+      .querySelector(
+        '#emailCancelBtn'
+      )
+      .addEventListener(
+        'click',
+        closeEmailModal
+      );
+
+
+
+    emailOverlay.addEventListener(
+      'click',
+      event => {
+
+        if (
+          event.target ===
+          emailOverlay
+        ) {
+
+          closeEmailModal();
+
+        }
+
+      }
+    );
+
+
+
+    /* =====================================================
+       SEND EMAIL
+    ====================================================== */
+
+    document
+      .querySelector(
+        '#sendEmailBtn'
+      )
+      .addEventListener(
+        'click',
+        async () => {
+
+
+          if (!currentEmailApplication) {
+
+            return;
+
+          }
+
+
+
+          const to =
+            emailTo.value.trim();
+
+
+          const subject =
+            emailSubject.value.trim();
+
+
+          const message =
+            emailMessage.value.trim();
+
+
+
+          if (!to) {
+
+            showToast(
+              'No email address is available for this applicant.'
+            );
+
+            return;
+
+          }
+
+
+
+          if (!message) {
+
+            showToast(
+              'Please enter the changes required.'
+            );
+
+            return;
+
+          }
+
+
+
+          /*
+           * If your api.js later has:
+           *
+           * HLQ_API.sendChangesEmail(...)
+           *
+           * this code will use it automatically.
+           */
+
+          if (
+            usingLiveData &&
+            typeof HLQ_API.sendChangesEmail ===
+              'function'
+          ) {
+
+            try {
+
+              const button =
+                document.querySelector(
+                  '#sendEmailBtn'
+                );
+
+
+              button.disabled =
+                true;
+
+
+              button.textContent =
+                'Sending...';
+
+
+
+              const result =
+                await HLQ_API.sendChangesEmail(
+
+                  currentEmailApplication.id,
+
+                  {
+
+                    email:
+                      to,
+
+                    subject:
+                      subject,
+
+                    message:
+                      message
+
+                  }
+
+                );
+
+
+
+              button.disabled =
+                false;
+
+
+              button.textContent =
+                'Send Email';
+
+
+
+              if (result.live) {
+
+                showToast(
+                  'Email sent to the applicant.'
+                );
+
+
+                closeEmailModal();
+
+
+                return;
+
+              }
+
+            }
+
+            catch (error) {
+
+              console.error(
+                error
+              );
+
+            }
+
+          }
+
+
+
+          /*
+           * FALLBACK:
+           *
+           * If the backend email endpoint does not exist yet,
+           * open the computer's default email program.
+           */
+
+          const mailto =
+            `mailto:${encodeURIComponent(to)}` +
+            `?subject=${encodeURIComponent(subject)}` +
+            `&body=${encodeURIComponent(message)}`;
+
+
+
+          window.location.href =
+            mailto;
+
+
+          showToast(
+            'Opening your email application.'
+          );
+
+
+          closeEmailModal();
+
+        }
+      );
+
+
+
+    /* =====================================================
+       SEARCH / FILTER
+    ====================================================== */
+
+    function applyFilters() {
+
+      const query =
+        document
+          .querySelector(
+            '#adminSearch'
+          )
+          .value
+          .trim()
+          .toLowerCase();
+
+
+
+      const selectedStatus =
+        document
+          .querySelector(
+            '#statusFilter'
+          )
+          .value
+          .trim()
+          .toLowerCase();
+
+
+
+      visibleRows =
+        liveRows.filter(
+          row => {
+
+
+            const searchable =
+              [
+
+                row.id,
+
+                row.licenceNumber,
+
+                row.organisation,
+
+                row.officerName,
+
+                row.applicantEmail,
+
+                row.chiefInvestigator,
+
+                row.projectName,
+
+                row.typeOfStudy,
+
+                row.countryOfStudy,
+
+                row.language,
+
+                row.status
+
+              ]
+
+                .join(' ')
+
+                .toLowerCase();
+
+
+
+            const matchesSearch =
+              !query ||
+              searchable.includes(
+                query
+              );
+
+
+
+            const matchesStatus =
+              !selectedStatus ||
+              row.status
+                .toLowerCase() ===
+                selectedStatus;
+
+
+
+            return (
+              matchesSearch &&
+              matchesStatus
+            );
+
+          }
+        );
+
+
+
+      renderRows(
+        visibleRows
+      );
+
+    }
+
+
+
+    document
+      .querySelector(
+        '#searchBtn'
+      )
+      .addEventListener(
+        'click',
+        applyFilters
+      );
+
+
+
+    document
+      .querySelector(
+        '#statusFilter'
+      )
+      .addEventListener(
+        'change',
+        applyFilters
+      );
+
+
+
+    document
+      .querySelector(
+        '#adminSearch'
+      )
+      .addEventListener(
+        'keydown',
+        event => {
+
+          if (
+            event.key ===
+            'Enter'
+          ) {
+
+            applyFilters();
+
+          }
+
+        }
+      );
+
+
+
+    /* =====================================================
+       CLEAR SEARCH
+    ====================================================== */
+
+    document
+      .querySelector(
+        '#clearSearchBtn'
+      )
+      .addEventListener(
+        'click',
+        () => {
+
+
+          document.querySelector(
+            '#adminSearch'
+          ).value = '';
+
+
+          document.querySelector(
+            '#statusFilter'
+          ).value = '';
+
+
+          visibleRows =
+            [...liveRows];
+
+
+          renderRows(
+            visibleRows
+          );
+
+        }
+      );
+
+
+
+    /* =====================================================
+       EXCEL ESCAPE
+    ====================================================== */
+
+    function excelEscape(value) {
+
+      return String(
+        value ?? ''
+      )
+
+        .replaceAll('&', '&amp;')
+
+        .replaceAll('<', '&lt;')
+
+        .replaceAll('>', '&gt;');
+
+    }
+
+
+
+    /* =====================================================
+       GET APPLICATIONS FOR DATE RANGE
+    ====================================================== */
+
+    function getRowsForExport() {
+
+      const from =
+        document.querySelector(
+          '#exportFrom'
+        ).value;
+
+
+      const to =
+        document.querySelector(
+          '#exportTo'
+        ).value;
+
+
+
+      let fromDate =
+        null;
+
+
+      let toDate =
+        null;
+
+
+
+      if (from) {
+
+        fromDate =
+          new Date(
+            `${from}T00:00:00`
+          );
+
+      }
+
+
+
+      if (to) {
+
+        toDate =
+          new Date(
+            `${to}T23:59:59`
+          );
+
+      }
+
+
+
+      return liveRows.filter(
+        row => {
+
+
+          /*
+           * No range selected:
+           * export everything.
+           */
+
+          if (
+            !fromDate &&
+            !toDate
+          ) {
+
+            return true;
+
+          }
+
+
+
+          if (!row.submittedAt) {
+
+            return false;
+
+          }
+
+
+
+          const submitted =
+            new Date(
+              row.submittedAt
+            );
+
+
+
+          if (
+            Number.isNaN(
+              submitted.getTime()
+            )
+          ) {
+
+            return false;
+
+          }
+
+
+
+          if (
+            fromDate &&
+            submitted < fromDate
+          ) {
+
+            return false;
+
+          }
+
+
+
+          if (
+            toDate &&
+            submitted > toDate
+          ) {
+
+            return false;
+
+          }
+
+
+
+          return true;
+
+        }
+      );
+
+    }
+
+
+
+    /* =====================================================
+       GET ALL DATABASE FIELDS FOR EXPORT
+    ====================================================== */
+
+    function getExtraExportFields(rows) {
+
+      const fields =
+        new Set();
+
+
+
+      rows.forEach(row => {
+
+        if (
+          row.raw &&
+          typeof row.raw === 'object'
+        ) {
+
+          Object.keys(
+            row.raw
+          ).forEach(key => {
+
+            fields.add(
+              key
+            );
+
+          });
+
+        }
+
+      });
+
+
+
+      return [
+        ...fields
+      ];
+
+    }
+
+
+
+    /* =====================================================
+       EXPORT TO ONE EXCEL FILE
+    ====================================================== */
+
+    document
+      .querySelector(
+        '#exportExcelBtn'
+      )
+      .addEventListener(
+        'click',
+        () => {
+
+
+          const from =
+            document.querySelector(
+              '#exportFrom'
+            ).value;
+
+
+          const to =
+            document.querySelector(
+              '#exportTo'
+            ).value;
+
+
+
+          if (
+            from &&
+            to &&
+            from > to
+          ) {
+
+            showToast(
+              'The From date cannot be after the To date.'
+            );
+
+            return;
+
+          }
+
+
+
+          const rows =
+            getRowsForExport();
+
+
+
+          if (!rows.length) {
+
+            showToast(
+              'No applications were found for the selected date range.'
+            );
+
+            return;
+
+          }
+
+
+
+          /*
+           * Standard useful columns.
+           */
+
+          const standardHeaders = [
+
+            'Application ID',
+
+            'Applicant Name',
+
+            'Applicant Email',
+
+            'Organisation',
+
+            'Chief Investigator',
+
+            'Project Name',
+
+            'Type of Study',
+
+            'Country of Study',
+
+            'Languages',
+
+            'Application Status',
+
+            'Agreement Status',
+
+            'Licence Number',
+
+            'Licence Status',
+
+            'Submitted Date',
+
+            'Updated Date'
+
+          ];
+
+
+
+          /*
+           * Also collect all fields returned
+           * by the backend.
+           */
+
+          const extraFields =
+            getExtraExportFields(
+              rows
+            );
+
+
+
+          let headers = '';
+
+
+
+          standardHeaders.forEach(
+            heading => {
+
+              headers +=
+                `<th>${excelEscape(heading)}</th>`;
+
+            }
+          );
+
+
+
+          extraFields.forEach(
+            heading => {
+
+              headers +=
+                `<th>${excelEscape(heading)}</th>`;
+
+            }
+          );
+
+
+
+          /* =================================================
+             BUILD EXCEL ROWS
+          ================================================= */
+
+          const tableRows =
+            rows.map(row => {
+
+
+              const standardValues = [
+
+                row.id,
+
+                row.officerName,
+
+                row.applicantEmail,
+
+                row.organisation,
+
+                row.chiefInvestigator,
+
+                row.projectName,
+
+                row.typeOfStudy,
+
+                row.countryOfStudy,
+
+                row.language,
+
+                row.status,
+
+                row.agreementStatus,
+
+                row.licenceNumber,
+
+                row.licenceStatus,
+
+                formatDate(
+                  row.submittedAt
+                ),
+
+                formatDate(
+                  row.updatedAt
+                )
+
+              ];
+
+
+
+              let cells = '';
+
+
+
+              standardValues.forEach(
+                value => {
+
+                  cells +=
+                    `<td>${excelEscape(value)}</td>`;
+
+                }
+              );
+
+
+
+              extraFields.forEach(
+                key => {
+
+
+                  let value =
+                    row.raw?.[key];
+
+
+
+                  if (
+                    value !== null &&
+                    typeof value === 'object'
+                  ) {
+
+                    try {
+
+                      value =
+                        JSON.stringify(
+                          value
+                        );
+
+                    }
+
+                    catch {
+
+                      value =
+                        String(value);
+
+                    }
+
+                  }
+
+
+
+                  cells +=
+                    `<td>${excelEscape(value)}</td>`;
+
+                }
+              );
+
+
+
+              return `
+
+                <tr>
+                  ${cells}
+                </tr>
+
+              `;
+
+            }).join('');
+
+
+
+          /* =================================================
+             BUILD EXCEL DOCUMENT
+          ================================================= */
+
+          const excelHtml = `
+
+            <html
+              xmlns:o="urn:schemas-microsoft-com:office:office"
+              xmlns:x="urn:schemas-microsoft-com:office:excel"
+              xmlns="http://www.w3.org/TR/REC-html40"
+            >
+
+              <head>
+
+                <meta charset="utf-8">
+
+                <!--[if gte mso 9]>
+
+                <xml>
+
+                  <x:ExcelWorkbook>
+
+                    <x:ExcelWorksheets>
+
+                      <x:ExcelWorksheet>
+
+                        <x:Name>
+                          Applications
+                        </x:Name>
+
+                        <x:WorksheetOptions>
+
+                          <x:DisplayGridlines/>
+
+                        </x:WorksheetOptions>
+
+                      </x:ExcelWorksheet>
+
+                    </x:ExcelWorksheets>
+
+                  </x:ExcelWorkbook>
+
+                </xml>
+
+                <![endif]-->
+
+              </head>
+
+
+              <body>
+
+                <table border="1">
+
+                  <thead>
+
+                    <tr>
+                      ${headers}
+                    </tr>
+
+                  </thead>
+
+
+                  <tbody>
+
+                    ${tableRows}
+
+                  </tbody>
+
+                </table>
+
+              </body>
+
+            </html>
+
+          `;
+
+
+
+          const blob =
+            new Blob(
+
+              [excelHtml],
+
+              {
+
+                type:
+                  'application/vnd.ms-excel;charset=utf-8;'
+
+              }
+
+            );
+
+
+
+          const url =
+            URL.createObjectURL(
+              blob
+            );
+
+
+
+          const link =
+            document.createElement(
+              'a'
+            );
+
+
+
+          link.href =
+            url;
+
+
+
+          let rangeName =
+            'all';
+
+
+
+          if (
+            from ||
+            to
+          ) {
+
+            rangeName =
+              `${from || 'start'}-to-${to || 'latest'}`;
+
+          }
+
+
+
+          link.download =
+            `hlq-applications-${rangeName}.xls`;
+
+
+
+          document.body.appendChild(
+            link
+          );
+
+
+
+          link.click();
+
+
+
+          link.remove();
+
+
+
+          setTimeout(
+            () => {
+
+              URL.revokeObjectURL(
+                url
+              );
+
+            },
+            1000
+          );
+
+
+
+          showToast(
+            `${rows.length} application${
+              rows.length === 1
+                ? ''
+                : 's'
+            } exported in one Excel file.`
+          );
+
+        }
+      );
+
+
+
+    /* =====================================================
+       INITIALISE
+    ====================================================== */
+
+    async function initialiseDashboard() {
+
+      await loadRows();
+
+
+      renderRows(
+        liveRows
+      );
+
+    }
+
+
+
+    initialiseDashboard();
+
+  </script>
+
+</body>
+
+</html>

@@ -1,0 +1,13 @@
+{% extends "emails/base.html" %}
+{% import "emails/_macros.html" as ui %}
+{% block preheader %}Your HLQ Licensing email settings work.{% endblock %}
+{% block badge %}{{ ui.badge("TEST EMAIL", "#edf8f0", "#176b3a") }}{% endblock %}
+{% block heading %}Email is working{% endblock %}
+{% block content %}
+{% call ui.para() %}This test was sent from the HLQ Licensing admin dashboard. If you can read it, the system can send application, approval and licence emails.{% endcall %}
+{{ ui.summary([
+  ("Mail server", mail_server),
+  ("Sent from", sender),
+]) }}
+{% endblock %}
+{% block footer %}La Trobe University &middot; HLQ Licensing System{% endblock %}

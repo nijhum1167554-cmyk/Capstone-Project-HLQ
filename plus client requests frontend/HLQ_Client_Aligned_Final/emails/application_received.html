@@ -1,0 +1,16 @@
+{% extends "emails/base.html" %}
+{% import "emails/_macros.html" as ui %}
+{% block preheader %}We've received your HLQ licence application — here's what happens next.{% endblock %}
+{% block badge %}{{ ui.badge("APPLICATION RECEIVED", "#fff0ef", "#b11a16") }}{% endblock %}
+{% block heading %}Application received{% endblock %}
+{% block content %}
+{% call ui.para() %}Dear <strong>{{ app.ApplicantName }}</strong>,{% endcall %}
+{% call ui.para() %}Thank you for applying for a Health Literacy Questionnaire licence on behalf of <strong>{{ app.OrganisationName }}</strong>. Your application has been received and is now with an authorised officer for review.{% endcall %}
+{{ ui.summary([
+  ("Application reference", app.Reference),
+  ("Project", app.ProjectName),
+  ("Questionnaire(s)", app.QuestionnaireList),
+]) }}
+{% call ui.para() %}You don't need to do anything while you wait. We'll email you as soon as a decision is made, and you can check progress at any time.{% endcall %}
+{{ ui.button(base_url ~ "/pages/dashboard.html", "View my application") }}
+{% endblock %}

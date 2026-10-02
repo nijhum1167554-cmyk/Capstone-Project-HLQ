@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<head>
+
+  <meta charset="utf-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  >
+
+  <meta
+    name="description"
+    content="Authorised Officer Dashboard | HLQ Licensing"
+  >
+
+  <title>Authorised Officer Dashboard | HLQ Licensing</title>
+
+  <link
+    rel="preconnect"
+    href="https://fonts.googleapis.com"
+  >
+
+  <link
+    rel="preconnect"
+    href="https://fonts.gstatic.com"
+  >
+
+  <link
+    rel="stylesheet"
+    href="../assets/css/client-final.css"
+  >
+
+</head>
+
+<body class="page-officer-dashboard">
+
+  <div id="site-header"></div>
+
+  <main id="main">
+
+    <section class="page-hero">
+
+      <div class="container">
+
+        <div class="breadcrumb">
+          Home / Authorised Officer Dashboard
+        </div>
+
+        <p class="eyebrow">
+          LICENCE APPLICATIONS
+        </p>
+
+        <h1>
+          Authorised Officer Dashboard
+        </h1>
+
+        <p class="intro">
+          Review licence applications assigned to you
+          and record your approval decision.
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <section class="section">
+
+  <div class="container">
+
+    <div class="dash-top">
+
+  <div>
+    <h2 class="section-title">
+      Applications for review
+    </h2>
+
+    <p class="section-intro">
+      Review the applications assigned to you.
+    </p>
+  </div>
+      <div>
+    <button
+      id="officerExportExcel"
+      class="btn btn-dark"
+      type="button">
+      Export to Excel
+    </button>
+
+    <button
+      type="button"
+      class="btn btn-quiet"
+      data-logout
+      style="margin-left: 5px;">
+      Log out
+    </button>
+  </div>
+
+
+
+    <div id="officer-message"></div>
+        <div class="dash-top">
+
+
+</div>
+
+        </div>
+
+
+        <div class="table-wrap">
+
+          <table>
+
+            <thead>
+
+              <tr>
+
+                <th>
+                  Application
+                </th>
+
+                <th>
+                  Applicant
+                </th>
+
+                <th>
+                  Organisation
+                </th>
+
+                <th>
+                  Project
+                </th>
+
+                <th>
+                  Status
+                </th>
+
+                <th>
+                  Submitted
+                </th>
+
+                <th>
+                  Action
+                </th>
+
+              </tr>
+
+            </thead>
+
+            <tbody id="officer-applications">
+
+              <tr>
+
+                <td colspan="7">
+
+                  Loading applications...
+
+                </td>
+
+              </tr>
+
+            </tbody>
+
+          </table>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <div id="site-footer"></div>
+
+
+  <script src="../assets/js/components.js"></script>
+
+  <script src="../assets/js/api.js"></script>
+
+  <script src="../assets/js/main.js"></script>
+
+</body>
+
+</html>

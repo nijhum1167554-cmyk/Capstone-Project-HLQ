@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Health Literacy Questionnaire Licensing System student prototype">
+<title>Admin dashboard | HLQ Licensing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.datatables.net/2.1.8/css/dataTables.dataTables.min.css">
+<link rel="stylesheet" href="https://cdn.datatables.net/buttons/3.1.2/css/buttons.dataTables.min.css">
+<link rel="stylesheet" href="../assets/css/client-final.css"></head>
+<body class="page-admin"><div id="site-header"></div><main id="main"><section class="page-hero"><div class="container"><div class="breadcrumb"><a href="../index.html">Home</a> / Admin</div><p class="eyebrow">Administration</p><h1>Licence administration</h1><p class="intro">A focused admin workspace for reviewing applicants, tracking active/incomplete applications, issued licences and questionnaire delivery.</p></div></section>
+<section class="dashboard-shell"><div class="container"><div class="dash-top"><div><h2 class="section-title">Dashboard summary</h2><p class="section-intro">Show useful operational information first; detailed fields remain available inside each applicant record.</p></div><button class="btn btn-quiet" data-logout>Log out</button></div>
+<div class="metric-grid"><div class="metric"><strong id="metric-pending">–</strong><span>Awaiting decision</span></div><div class="metric"><strong id="metric-draft">–</strong><span>Incomplete applications</span></div><div class="metric"><strong id="metric-issued">–</strong><span>Licences issued</span></div><div class="metric"><strong id="metric-rejected">–</strong><span>Rejected</span></div></div>
+<div class="admin-toolbar" role="group" aria-label="Filter and export applications">
+<div class="field"><label for="statusFilter">Status</label><select id="statusFilter"><option value="">All statuses</option><option value="Draft">Incomplete</option><option value="Pending">Sent to authorised officer</option><option value="ChangesRequested">Changes requested</option><option value="Approved">Approved</option><option value="Rejected">Rejected</option></select></div>
+<div class="field"><label for="dateFrom">Submitted from</label><input id="dateFrom" type="date"></div>
+<div class="field"><label for="dateTo">Submitted to</label><input id="dateTo" type="date"></div>
+<button class="btn btn-quiet" type="button" id="clearFilters">Clear</button>
+<button class="btn btn-dark" type="button" id="exportExcel">Export to Excel</button>
+</div>
+    <section class="card" style="margin-top:24px;">
+  <div class="section-heading">
+    <div>
+      <h2>Email testing</h2>
+      <p>Test the HLQ email service and workflow emails.</p>
+    </div>
+  </div>
+
+  <div class="form-grid">
+
+    <div class="field">
+      <label for="testEmailTo">Send test email to</label>
+      <input
+        id="testEmailTo"
+        type="email"
+        placeholder="example@email.com"
+      >
+    </div>
+
+    <div class="field">
+      <label for="testEmailType">Email type</label>
+      <select id="testEmailType">
+        <option value="basic">Basic test</option>
+        <option value="submitted">Application submitted</option>
+        <option value="approved">Application approved</option>
+        <option value="rejected">Application rejected</option>
+        <option value="licence">Licence issued</option>
+        <option value="all">All workflow emails</option>
+      </select>
+    </div>
+
+  </div>
+
+  <div style="margin-top:16px;">
+    <button
+      id="sendTestEmail"
+      class="btn btn-primary"
+      type="button"
+    >
+      Send test email
+    </button>
+  </div>
+
+  <div
+    id="emailTestStatus"
+    class="notice"
+    style="margin-top:16px; display:none;"
+  ></div>
+</section>
+<p class="help" id="filterSummary" style="margin:0 0 14px"></p>
+<div class="table-wrap admin-table"><table id="adminTable" class="display" style="width:100%"><tbody><tr><td>Loading…</td></tr></tbody></table></div>
+<div class="notice" style="margin-top:22px"><strong>Search fields to confirm:</strong> The final admin search priorities (licence number, applicant, organisation, email, country, questionnaire, etc.) should be confirmed with the client before backend search is finalised.</div>
+</div></section></main><div id="site-footer"></div>
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<script src="https://cdn.datatables.net/2.1.8/js/dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/3.1.2/js/dataTables.buttons.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/3.1.2/js/buttons.html5.min.js"></script>
+<script src="../assets/js/components.js"></script><script src="../assets/js/main.js"></script><script src="../assets/js/api.js"></script><script src="../assets/js/validation.js"></script></body></html>

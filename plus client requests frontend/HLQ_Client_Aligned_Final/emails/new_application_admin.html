@@ -1,0 +1,19 @@
+{% extends "emails/base.html" %}
+{% import "emails/_macros.html" as ui %}
+{% block preheader %}A new HLQ licence application is waiting for your review.{% endblock %}
+{% block badge %}{{ ui.badge("NEW APPLICATION", "#e9f4ff", "#145b8a") }}{% endblock %}
+{% block heading %}Application awaiting review{% endblock %}
+{% block content %}
+{% call ui.para() %}A new licence application has been submitted and is ready for your review and decision.{% endcall %}
+{{ ui.summary([
+  ("Application reference", app.Reference),
+  ("Applicant", app.ApplicantName ~ " (" ~ app.ApplicantEmail ~ ")"),
+  ("Organisation", app.OrganisationName),
+  ("Project", app.ProjectName),
+  ("Chief investigator", app.ChiefInvestigatorName),
+  ("Country of study", app.CountryOfStudy),
+  ("Questionnaire(s)", app.QuestionnaireList),
+  ("Language(s)", app.LanguageList),
+]) }}
+{{ ui.button(base_url ~ "/pages/admin-review.html?id=" ~ app.ApplicationID, "Review application") }}
+{% endblock %}

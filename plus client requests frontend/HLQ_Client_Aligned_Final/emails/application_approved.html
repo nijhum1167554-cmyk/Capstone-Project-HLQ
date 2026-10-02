@@ -1,0 +1,42 @@
+{% extends "emails/base.html" %}
+{% import "emails/_macros.html" as ui %}
+
+{% block preheader %}
+Your HLQ licence application has been approved.
+{% endblock %}
+
+{% block badge %}
+{{ ui.badge("APPLICATION APPROVED", "#e8f7ee", "#18794e") }}
+{% endblock %}
+
+{% block heading %}
+Application approved
+{% endblock %}
+
+{% block content %}
+
+{% call ui.para() %}
+Dear <strong>{{ app.ApplicantName }}</strong>,
+{% endcall %}
+
+{% call ui.para() %}
+Good news — your Health Literacy Questionnaire licence application for
+<strong>{{ app.OrganisationName }}</strong> has been approved.
+{% endcall %}
+
+{{ ui.summary([
+    ("Application reference", app.Reference),
+    ("Project", app.ProjectName),
+    ("Questionnaire(s)", app.QuestionnaireList),
+]) }}
+
+{% call ui.para() %}
+Your application has now been approved by an authorised officer.
+{% endcall %}
+
+{{ ui.button(
+    base_url ~ "/pages/dashboard.html",
+    "View my application"
+) }}
+
+{% endblock %}

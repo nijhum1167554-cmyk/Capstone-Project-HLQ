@@ -216,3 +216,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# HLQ project
+.idea/
+flask_session/
+mailpit.exe

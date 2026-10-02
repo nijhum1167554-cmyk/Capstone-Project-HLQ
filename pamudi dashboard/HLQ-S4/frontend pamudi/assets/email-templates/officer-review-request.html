@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Review request — HLQ Licensing</title>
+<style>
+  /* PAMUDI: mobile-responsive email pattern — fluid table, stacks padding on small screens */
+  @media only screen and (max-width:620px) {
+    .email-wrap{padding:16px 0!important;}
+    .email-card{border-radius:0!important;}
+    .email-pad{padding:22px!important;}
+  }
+</style>
+</head>
+<!--
+  PAMUDI: item 9 — new file.
+  Prototype email template — Stage 2 of 4 (see docs/EMAIL-WORKFLOW.md).
+  Sample data below stands in for backend template variables:
+  reviewingOfficerName, organisation, projectName, chiefInvestigator, countryOfStudy,
+  language, applicationReference, submittedDate, adminDashboardUrl.
+-->
+<body style="margin:0;padding:0;background:#f5f7f8;font-family:Arial,Helvetica,sans-serif;color:#262b31;">
+<div style="display:none;max-height:0;overflow:hidden;">A new HLQ licence application is waiting for your review.</div>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="email-wrap" style="background:#f5f7f8;padding:32px 0;">
+<tr><td align="center">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" class="email-card" style="max-width:600px;background:#ffffff;border-radius:12px;overflow:hidden;border:1px solid #dde2e7;">
+<tr><td style="background:#111418;padding:20px 32px;">
+  <span style="color:#ffffff;font-weight:800;font-size:15px;">Health Literacy Questionnaire Licensing</span>
+</td></tr>
+<tr><td class="email-pad" style="padding:32px;">
+  <span style="display:inline-block;background:#e9f4ff;color:#145b8a;font-weight:800;font-size:12px;padding:5px 10px;border-radius:999px;">STAGE 2 OF 4 &mdash; AUTHORISED OFFICER</span>
+  <h1 style="font-size:22px;color:#111418;margin:16px 0 8px;">Application awaiting your review</h1>
+  <p style="font-size:15px;line-height:1.6;margin:0 0 18px;">Dear <strong>Dr. Priya Nair</strong>,</p>
+  <p style="font-size:15px;line-height:1.6;margin:0 0 18px;">A new HLQ licence application has been submitted and is ready for your review and decision.</p>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f5f7f8;border-radius:10px;margin:0 0 20px;">
+    <tr><td style="padding:16px 20px;font-size:14px;line-height:1.9;">
+      <strong>Application reference:</strong> HLQ-S2-0002<br>
+      <strong>Organisation:</strong> Example Health Institute<br>
+      <strong>Project name:</strong> Community health access<br>
+      <strong>Chief investigator:</strong> Dr A. Brown<br>
+      <strong>Country of study:</strong> India &nbsp;&middot;&nbsp; <strong>Language:</strong> English<br>
+      <strong>Submitted:</strong> 20 August 2026
+    </td></tr>
+  </table>
+  <p style="font-size:15px;line-height:1.6;margin:0 0 24px;">Open the admin dashboard to review the full application and record your approve or reject decision.</p>
+  <a href="../../pages/admin-dashboard.html" style="display:inline-block;background:#e2231b;color:#ffffff;text-decoration:none;font-weight:800;font-size:14px;padding:12px 22px;border-radius:8px;">Open admin dashboard</a>
+</td></tr>
+<tr><td style="background:#171b20;padding:22px 32px;">
+  <p style="color:#cbd0d5;font-size:12px;margin:0;">HLQ Licensing System &middot; La Trobe University &middot; This is a prototype email template &mdash; not sent by a live system.</p>
+</td></tr>
+</table>
+</td></tr>
+</table>
+</body>
+</html>

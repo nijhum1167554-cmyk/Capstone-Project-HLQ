@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="310" height="74" viewBox="0 0 310 74" role="img" aria-labelledby="title desc">
+<title id="title">La Trobe University temporary project logo</title>
+<desc id="desc">A temporary student-project brand lockup with an abstract bird emblem and La Trobe University wording.</desc>
+<g fill="none" fill-rule="evenodd">
+  <path d="M21 42c13-17 26-26 41-28-7 7-10 14-10 21 9-7 19-10 30-9-11 7-19 14-23 22-11 2-24 0-38-6Z" fill="#111"/>
+  <path d="M22 45c12 6 24 8 35 6-6 8-15 13-27 14-5-6-8-13-8-20Z" fill="#D71920"/>
+  <circle cx="60" cy="22" r="3.5" fill="#D71920"/>
+  <text x="92" y="31" font-family="Arial, Helvetica, sans-serif" font-size="22" font-weight="800" fill="#D71920" letter-spacing=".8">LA TROBE</text>
+  <text x="92" y="55" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#111" letter-spacing="3.1">UNIVERSITY</text>
+</g>
+</svg>

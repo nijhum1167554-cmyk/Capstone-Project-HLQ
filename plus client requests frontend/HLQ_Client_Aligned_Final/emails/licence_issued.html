@@ -1,0 +1,16 @@
+{% extends "emails/base.html" %}
+{% import "emails/_macros.html" as ui %}
+{% block preheader %}Your HLQ licence {{ app.LicenceNumber }} is attached.{% endblock %}
+{% block badge %}{{ ui.badge("LICENCE ISSUED", "#edf8f0", "#176b3a") }}{% endblock %}
+{% block heading %}Your licence has been issued{% endblock %}
+{% block content %}
+{% call ui.para() %}Dear <strong>{{ app.ApplicantName }}</strong>,{% endcall %}
+{% call ui.para() %}Your application has been approved and the licence agreement has been signed. Your HLQ licence for <strong>{{ app.ProjectName }}</strong> on behalf of <strong>{{ app.OrganisationName }}</strong> is attached to this email as a PDF.{% endcall %}
+{{ ui.summary([
+  ("Licence number", app.LicenceNumber),
+  ("Questionnaire(s)", app.QuestionnaireList),
+  ("Language(s)", app.LanguageList),
+]) }}
+{% call ui.para() %}Please quote your licence number in any correspondence. Questionnaire files and administration instructions will be provided by the licensing team.{% endcall %}
+{{ ui.button(base_url ~ "/pages/dashboard.html", "Open my dashboard") }}
+{% endblock %}

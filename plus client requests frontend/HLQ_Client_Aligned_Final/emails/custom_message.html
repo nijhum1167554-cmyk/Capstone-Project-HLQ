@@ -1,0 +1,18 @@
+{% extends "emails/base.html" %}
+{% import "emails/_macros.html" as ui %}
+{% block preheader %}A message from the HLQ licensing team about {{ app.Reference }}.{% endblock %}
+{% block badge %}{{ ui.badge("MESSAGE FROM THE LICENSING TEAM", "#e9f4ff", "#145b8a") }}{% endblock %}
+{% block heading %}{{ subject }}{% endblock %}
+{% block content %}
+<p style="font-size:15px;line-height:1.6;margin:0 0 18px;">{{ message | e | replace("\n", "<br>" | safe) }}</p>
+{{ ui.summary([
+  ("Application reference", app.Reference),
+  ("Project", app.ProjectName),
+  ("Organisation", app.OrganisationName),
+]) }}
+{% if edit_link %}
+{{ ui.button(base_url ~ "/pages/application.html?edit=" ~ app.ApplicationID, "Edit your application") }}
+{% else %}
+{{ ui.button(base_url ~ "/pages/dashboard.html", "Open my application") }}
+{% endif %}
+{% endblock %}

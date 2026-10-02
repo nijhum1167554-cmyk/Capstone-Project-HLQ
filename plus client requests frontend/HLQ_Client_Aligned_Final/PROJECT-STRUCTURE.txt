@@ -1,0 +1,22 @@
+HLQ_Client_Aligned_Final/
+├── index.html                     # Home page
+├── README.md                      # How to open + prototype status
+├── pages/
+│   ├── about.html                 # About the licensing system only
+│   ├── questionnaires.html        # Questionnaire descriptions + apply links
+│   ├── apply.html                 # Apply gateway / account explanation
+│   ├── login.html                 # Applicant + admin login entry
+│   ├── register.html              # Applicant account creation
+│   ├── application.html           # Continuous client-aligned application
+│   ├── review.html                # Review before submission
+│   ├── licence-agreement.html     # Authorised officer review / signature / decision
+│   ├── dashboard.html             # Applicant status workspace
+│   ├── admin-dashboard.html       # Admin applicants + licence summary
+│   └── contact.html               # Help/contact prototype
+└── assets/
+    ├── css/client-final.css       # Final La Trobe-aligned UI system
+    ├── js/components.js           # Shared header/footer
+    ├── js/main.js                 # Prototype account/workflow state
+    ├── js/api.js                  # Flask-ready API service layer
+    ├── js/validation.js           # Validation helpers
+    └── images/                    # Existing approved/prototype visual assets

@@ -1,0 +1,19 @@
+{% extends "emails/base.html" %}
+{% import "emails/_macros.html" as ui %}
+{% block preheader %}An applicant has made the changes you requested and resubmitted their application.{% endblock %}
+{% block badge %}{{ ui.badge("UPDATED APPLICATION", "#e9f4ff", "#145b8a") }}{% endblock %}
+{% block heading %}Application updated and resubmitted{% endblock %}
+{% block content %}
+{% call ui.para() %}The applicant has updated their licence application after your request for changes. It is ready for your review and decision again.{% endcall %}
+{{ ui.summary([
+  ("Application reference", app.Reference),
+  ("Applicant", app.ApplicantName ~ " (" ~ app.ApplicantEmail ~ ")"),
+  ("Organisation", app.OrganisationName),
+  ("Project", app.ProjectName),
+  ("Chief investigator", app.ChiefInvestigatorName),
+  ("Country of study", app.CountryOfStudy),
+  ("Questionnaire(s)", app.QuestionnaireList),
+  ("Language(s)", app.LanguageList),
+]) }}
+{{ ui.button(base_url ~ "/pages/admin-review.html?id=" ~ app.ApplicationID, "Review application") }}
+{% endblock %}

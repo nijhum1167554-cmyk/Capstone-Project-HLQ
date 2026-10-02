@@ -1,0 +1,29 @@
+hlq-licensing-system/
+├── index.html
+├── pages/
+│   ├── about.html
+│   ├── questionnaires.html
+│   ├── register.html
+│   ├── login.html
+│   ├── apply.html
+│   ├── licence-agreement.html
+│   ├── dashboard.html
+│   ├── admin-dashboard.html
+│   └── contact.html
+├── assets/
+│   ├── css/styles.css
+│   ├── js/components.js
+│   ├── js/main.js
+│   ├── js/api.js
+│   ├── js/validation.js
+│   └── images/latrobe-logo-temporary.svg
+├── docs/
+│   ├── BRAND-IMPLEMENTATION.md
+│   ├── API-CONTRACT.md
+│   ├── CLIENT-FIELD-MAPPING.md
+│   ├── SPRINT-1-EVIDENCE.md
+│   └── SPRINT-2-JIRA-EVIDENCE.md
+├── wireframes/index.html
+├── README.md
+├── PROJECT-STRUCTURE.txt
+└── .gitignore

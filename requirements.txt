@@ -1,0 +1,12 @@
+Flask
+SQLAlchemy
+pymssql
+pyodbc
+Flask-JWT-Extended
+Flask-Mail
+Flask-Session
+Flask-Limiter
+bcrypt
+fpdf2
+python-dotenv
+gunicorn

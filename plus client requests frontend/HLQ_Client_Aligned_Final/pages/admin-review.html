@@ -1,0 +1,74 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Review a licence application, record the decision and email the applicant">
+<title>Review application | HLQ Licensing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../assets/css/client-final.css"></head>
+<body class="page-admin-review"><div id="site-header"></div><main id="main">
+<section class="page-hero"><div class="container"><div class="breadcrumb"><a href="../index.html">Home</a> / <a href="admin-dashboard.html">Admin</a> / Review application</div><p class="eyebrow">Administration</p><h1>Review application</h1><p class="intro">Check the application, approve or reject it, and email the applicant if anything needs to change. Every email is kept in the history below.</p></div>
+</div>
+
+<div class="container">
+    <a href="admin-dashboard.html"
+       class="btn btn-primary"
+       style="margin-top:20px; display:inline-block;">
+        ← Back to Admin Dashboard
+    </a>
+</div>
+
+</section>
+
+<section class="section"><div class="container application-shell">
+<div id="application-summary"><p>Loading…</p></div>
+<div id="changes-state"></div>
+
+<section class="form-section" id="decision-section" hidden>
+  <h2>Decision</h2>
+  <p>Approving emails the applicant the licence agreement to sign. Their licence number and PDF licence are issued automatically once they sign. Rejecting emails them the reason.</p>
+  <div class="field full"><label for="rejectionReason">Reason for rejection (required to reject)</label><textarea id="rejectionReason" rows="3" placeholder="e.g. The study outline does not describe how the HLQ will be used."></textarea></div>
+  <div class="decision-row" style="margin-top:16px"><button class="btn btn-primary" type="button" data-decision="Approved">Approve &amp; send agreement</button><button class="btn btn-danger" type="button" data-decision="Rejected">Reject &amp; notify applicant</button></div>
+</section>
+
+<section class="form-section" id="licence-section" hidden>
+  <h2>Licence</h2>
+
+  <div id="licence-state"></div>
+
+  <div class="decision-row" style="margin-top:16px">
+    <button
+      class="btn btn-secondary"
+      type="button"
+      id="download-licence"
+    >
+      Download licence PDF
+    </button>
+
+    <button
+      class="btn btn-primary"
+      type="button"
+      id="resend-licence"
+    >
+      Email licence again
+    </button>
+  </div>
+</section>
+
+<section class="form-section">
+  <h2>Send an email</h2>
+  <p>Ask the applicant to change something, request more information, or send any other update. The message is sent from the licensing mailbox and saved to this application's history.</p>
+  <form id="email-form" class="form-grid">
+    <div class="field"><label class="required" for="emailTo">To</label><select id="emailTo" name="to"><option value="applicant">Applicant</option><option value="officer">Authorised officer</option></select></div>
+    <div class="field"><label for="emailTemplate">Start from</label><select id="emailTemplate"><option value="">Blank message</option><option value="changes">Request changes</option><option value="info">Request more information</option><option value="agreement">Reminder: sign the agreement</option></select></div>
+    <div class="field full"><label class="required" for="emailSubject">Subject</label><input id="emailSubject" name="subject" maxlength="200" required></div>
+    <div class="field full"><label class="required" for="emailMessage">Message</label><textarea id="emailMessage" name="message" rows="7" required></textarea><span class="help">Plain text. Line breaks are kept. The application reference and project are added to the email automatically.</span></div>
+    <div class="field full" id="request-changes-field" hidden><label class="choice"><input type="checkbox" id="requestChanges" name="request_changes"><span><strong>Unlock the application so the applicant can edit and resubmit it</strong><br><span class="help">The status becomes “Changes requested” and the email includes an “Edit your application” button. When they resubmit, it comes back here as waiting for a decision.</span></span></label></div>
+    <div class="field full"><div class="decision-row"><button class="btn btn-quiet" type="button" id="preview-email">Preview</button><button class="btn btn-primary" type="submit" id="send-email">Send email</button></div></div>
+  </form>
+  <div id="email-preview" hidden style="margin-top:20px"><p class="help" id="email-preview-to"></p><iframe title="Email preview" sandbox style="width:100%;height:620px;border:1px solid #e1e1e1;border-radius:10px;background:#f5f7f8"></iframe></div>
+</section>
+
+<section class="form-section">
+  <h2>Email history</h2>
+  <div id="email-history"><p>Loading…</p></div>
+</section>
+</div></section></main><div id="site-footer"></div>
+<script src="../assets/js/components.js"></script><script src="../assets/js/main.js"></script><script src="../assets/js/api.js"></script></body></html>

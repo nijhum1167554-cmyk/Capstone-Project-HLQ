@@ -1,0 +1,15 @@
+{% extends "emails/base.html" %}
+{% import "emails/_macros.html" as ui %}
+{% block preheader %}An update on your HLQ licence application.{% endblock %}
+{% block badge %}{{ ui.badge("DECISION", "#fff0ef", "#b11a16") }}{% endblock %}
+{% block heading %}Your application was not approved{% endblock %}
+{% block content %}
+{% call ui.para() %}Dear <strong>{{ app.ApplicantName }}</strong>,{% endcall %}
+{% call ui.para() %}Thank you for your licence application for <strong>{{ app.ProjectName }}</strong>. Unfortunately it was unsuccessful or requires further action before it can be approved.{% endcall %}
+{{ ui.summary([
+  ("Application reference", app.Reference),
+  ("Reason", app.RejectionReason),
+]) }}
+{% call ui.para() %}If you can address the points above, you are welcome to submit a new application. Reply to this email if you have any questions.{% endcall %}
+{{ ui.button(base_url ~ "/pages/dashboard.html", "View my application") }}
+{% endblock %}

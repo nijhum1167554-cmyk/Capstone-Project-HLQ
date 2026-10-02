@@ -1,0 +1,133 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Review and sign the HLQ licence agreement">
+<title>Licence agreement | HLQ Licensing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="../assets/css/client-final.css"></head>
+<body class="page-agreement"><div id="site-header"></div><main id="main"><section class="page-hero"><div class="container"><div class="breadcrumb"><a href="../index.html">Home</a> / <a href="dashboard.html">My account</a> / Licence agreement</div><p class="eyebrow">Approved application</p><h1>Review &amp; sign the licence agreement</h1><p class="intro">Your application has been approved. The authorised officer for your organisation signs the agreement below; your licence number and PDF licence are then issued and emailed straight away.</p></div></section>
+<section class="section"><div class="container application-shell"><div id="application-summary"></div><div class="notice warn"><strong>Prototype legal content:</strong> Final licence agreement wording and the exact electronic-signature requirements still require client confirmation.</div>
+<section class="form-section"><h2>Licence agreement summary</h2><ul class="plain-list"><li>The licence applies to the approved organisation and project.</li><li>Questionnaire materials, scales, translations and adaptations remain protected intellectual property.</li><li>Use must comply with the final approved licence conditions.</li><li>Translation/adaptation work requires the appropriate permission and process.</li></ul></section>
+ <section class="form-section" id="signing-section">
+
+<h2>Electronic signature</h2>
+
+<p>
+  The authorised officer types their full legal name and draws their
+  electronic signature below.
+</p>
+
+<div class="form-grid">
+
+<div class="field">
+  <label class="required" for="officerReviewEmail">
+    Official institutional email
+  </label>
+
+  <input
+    id="officerReviewEmail"
+    type="email"
+    required
+  >
+</div>
+
+<div class="field">
+  <label class="required" for="signatureName">
+    Type your full legal name
+  </label>
+
+  <input
+    id="signatureName"
+    autocomplete="name"
+    required
+  >
+</div>
+
+<div class="field full">
+
+  <label class="required">
+    Draw your electronic signature
+  </label>
+
+  <canvas
+    id="signatureCanvas"
+    width="600"
+    height="200"
+    style="
+      width:100%;
+      max-width:600px;
+      height:200px;
+      border:1px solid #ccc;
+      border-radius:8px;
+      background:#fff;
+      display:block;
+      touch-action:none;
+      cursor:crosshair;
+    ">
+  </canvas>
+
+  <button
+    type="button"
+    id="clearSignature"
+    class="btn"
+    style="margin-top:10px;"
+  >
+    Clear / Redraw
+  </button>
+
+</div>
+
+<div class="field full">
+
+  <label>Legal name preview</label>
+
+  <div
+    id="signaturePreview"
+    class="signature-preview empty">
+    Your typed legal name will appear here
+  </div>
+
+</div>
+
+</div>
+
+<div class="declaration">
+
+<label
+  class="choice"
+  style="border:0;background:transparent;padding:0">
+
+  <input
+    id="officerConfirm"
+    type="checkbox"
+  >
+
+  <span>
+    <strong>
+      I confirm that I am authorised to accept the licence agreement
+      on behalf of the organisation and accept the applicable terms.
+    </strong>
+  </span>
+
+</label>
+
+</div>
+
+<div
+  class="decision-row"
+  id="sign-actions"
+  style="margin-top:18px">
+
+  <button
+    class="btn btn-primary"
+    type="button"
+    id="sign-agreement">
+    Sign agreement &amp; receive licence →
+  </button>
+
+</div>
+
+</section>
+
+
+
+    <div id="decision-result"></div></div></section></main><div id="site-footer"></div>
+<script src="../assets/js/components.js"></script><script src="../assets/js/main.js"></script><script src="../assets/js/api.js"></script><script src="../assets/js/validation.js"></script></body></html>
