@@ -1,15 +1,3 @@
-USE master;
-GO
-
-IF NOT EXISTS (SELECT * FROM sys.databases WHERE name = 'HLQ_Database')
-BEGIN
-    CREATE DATABASE HLQ_Database;
-END
-GO
-
-USE HLQ_Database;
-GO
-
 -- 1. DROP ALL FOREIGN KEY CONSTRAINTS CLEANLY
 DECLARE @sql NVARCHAR(MAX) = N'';
 SELECT @sql += N'ALTER TABLE ' + QUOTENAME(OBJECT_SCHEMA_NAME(parent_object_id)) + N'.' + QUOTENAME(OBJECT_NAME(parent_object_id)) + N' DROP CONSTRAINT ' + QUOTENAME(name) + N';' + CHAR(13)
@@ -21,6 +9,8 @@ GO
 IF OBJECT_ID('dbo.vw_UserLicenceHistory', 'V') IS NOT NULL DROP VIEW dbo.vw_UserLicenceHistory;
 IF OBJECT_ID('dbo.ElectronicSignatures', 'U') IS NOT NULL DROP TABLE dbo.ElectronicSignatures;
 IF OBJECT_ID('dbo.Licences', 'U') IS NOT NULL DROP TABLE dbo.Licences;
+IF OBJECT_ID('dbo.ApplicationLanguages', 'U') IS NOT NULL
+    DROP TABLE dbo.ApplicationLanguages;
 IF OBJECT_ID('dbo.ApplicationQuestionnaires', 'U') IS NOT NULL DROP TABLE dbo.ApplicationQuestionnaires;
 IF OBJECT_ID('dbo.Applications', 'U') IS NOT NULL DROP TABLE dbo.Applications;
 IF OBJECT_ID('dbo.Questionnaires', 'U') IS NOT NULL DROP TABLE dbo.Questionnaires;
@@ -97,6 +87,18 @@ CREATE TABLE ApplicationQuestionnaires (
     TargetLanguage NVARCHAR(50) NULL
 );
 
+-- 8. APPLICATION LANGUAGES JUNCTION TABLE  created to support the backend ----
+CREATE TABLE ApplicationLanguages (
+    ApplicationID INT NOT NULL
+        FOREIGN KEY REFERENCES Applications(ApplicationID)
+        ON DELETE CASCADE,
+
+    LanguageID INT NOT NULL
+        FOREIGN KEY REFERENCES Languages(LanguageID),
+
+    PRIMARY KEY (ApplicationID, LanguageID)
+);
+
 -- 8. LICENCES TABLE
 CREATE TABLE Licences (
     LicenceID INT IDENTITY(1,1) PRIMARY KEY,
@@ -123,6 +125,25 @@ CREATE TABLE ElectronicSignatures (
 );
 GO
 
+----This code needed to be included for the email automation to work----
+CREATE TABLE EmailLog (
+    EmailID INT IDENTITY(1,1) PRIMARY KEY,
+    ApplicationID INT NULL
+        FOREIGN KEY REFERENCES Applications(ApplicationID)
+        ON DELETE CASCADE,
+    Recipient NVARCHAR(255) NOT NULL,
+    Subject NVARCHAR(255) NOT NULL,
+    Body NVARCHAR(MAX) NULL,
+    EmailType NVARCHAR(40) NOT NULL,
+    Status NVARCHAR(20) NOT NULL,
+    Error NVARCHAR(MAX) NULL,
+    SentByUserID INT NULL,
+    SentAt DATETIME DEFAULT GETDATE()
+);
+GO
+
+-----email automation part ends----
+
 -- 10. USER HISTORY VIEW
 CREATE VIEW vw_UserLicenceHistory AS
 SELECT 
@@ -146,8 +167,76 @@ GO
 -- 11. INGEST REAL CLIENT RECORD
 INSERT INTO Languages (LanguageCode, LanguageName) VALUES ('en', 'English');
 
+
+-- TEST DATA ONLY
+-- Added for local website testing purposes.
+-- This creates QuestionnaireID = 1 so the application
+-- submission workflow can be tested.
+-- Remove or replace before production deployment.
+
+
+SET IDENTITY_INSERT Questionnaires ON;
+
+INSERT INTO Questionnaires
+(
+    QuestionnaireID,
+    LanguageID,
+    Title,
+    Scale,
+    Version
+)
+VALUES
+(
+    1,
+    1,
+    'HLQ',
+    'Health Literacy Questionnaire',
+    '1.0'
+),
+(
+    2,
+    1,
+    'eHLQ',
+    'eHealth Literacy Questionnaire',
+    '1.0'
+);
+
+SET IDENTITY_INSERT Questionnaires OFF;
+
+-- END OF TEST DATA
+---Test accound for authorised officer which can be removed later---
+INSERT INTO Users (Email, PasswordHash, Role)
+VALUES (
+    '1235423@officer.ltu.edu.au',
+    '$2b$12$NyVgkjUfqWXhXWReXfmcIO7VEtWS7nTjibKXUON59jqcz8AqTU.wa',
+    'AuthorisedOfficer'
+    
+);
+
+-- TEST ADMIN ACCOUNT
+-- Added for local project testing purposes only.
+-- Email: 2613478@admin.ltu.edu.au
+-- Password: AdminTest123!
+-- Remove or change before production deployment.
+
+INSERT INTO Users (Email, PasswordHash, Role)
+VALUES (
+    '2613478@admin.ltu.edu.au',
+    '$2b$12$4MQ/yynURQgDQkZ4vsp4LuUUpinwaw39JSVCf4NiGDeBG7Rs3CQES',
+    'Admin'
+);
+
 INSERT INTO Users (Email, PasswordHash, Role)
 VALUES ('natasha.vanantwerpen@adelaide.edu.au', 'HASHED_PASS_PLACEHOLDER', 'User');
+
+-- TESTING ACCOUNT: Added for project testing purposes only.
+-- This account can be removed or changed by the project owner later.
+INSERT INTO Users (Email, PasswordHash, Role)
+VALUES (
+    '22221701@students.ltu.edu.au',
+    '$2b$12$0VeWCLjSsdzen/iIbRKG2ONFyVwkjJtV90Qh3NF12deXI5ocr92aq',
+    'User'
+);
 
 DECLARE @NewUserID INT = SCOPE_IDENTITY();
 
