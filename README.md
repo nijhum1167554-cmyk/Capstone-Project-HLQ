@@ -3,10 +3,11 @@
 A web application for applying for, reviewing and issuing Health Literacy Questionnaire (HLQ) licences. Built for La Trobe University by 404 Team Not Found as a capstone project.
 
 Live site: https://hlq-licence-capstone-hsbvcdg7cgazd7h6.newzealandnorth-01.azurewebsites.net
+Mailpit liveside: http://hlq-mailpit-pamudi.h6asbzc4ddfbcze5.newzealandnorth.azurecontainer.io:8025/
 
 ## Quick start
 
-Just want to look around? Open the live site above.
+Just want to look around? Open the live site above. Open these links side by side in a single browser. Do not use latrobe university's wifi do run mailpit site. Instead, use your phone's hotspot.
 
 To run it on your own computer, you need Python 3.12 and SQL Server with a database called `HLQ_Database` (create it using the scripts in the `Database` folder).
 
