@@ -2,8 +2,10 @@
 
 A web application for applying for, reviewing and issuing Health Literacy Questionnaire (HLQ) licences. Built for La Trobe University by 404 Team Not Found as a capstone project.
 
-Live site: https://hlq-licence-capstone-hsbvcdg7cgazd7h6.newzealandnorth-01.azurewebsites.net
-Mailpit liveside: http://hlq-mailpit-pamudi.h6asbzc4ddfbcze5.newzealandnorth.azurecontainer.io:8025/
+Live site: https://hlq-capstone-isuri-h2cefgfmame7gaf2.australiaeast-01.azurewebsites.net/
+Mailpit liveside: http://hlq-mailpit-isuri.d4hgbch4dmanb6et.australiaeast.azurecontainer.io:8025
+
+(These deployment is done with student accounts in azure. The free credit might expire and the links may stop working)
 
 ## Quick start
 
